@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinity Grow Earn - Grow Your Earnings Limitlessly</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Infinity<span>GrowEarn</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <div id="header-user" style="display:none;">
+                        <span class="user-chip"><i class="fas fa-user"></i><span id="header-user-name">User</span> <small id="header-user-id"></small></span>
+                        <button class="btn btn-outline" id="header-logout">Logout</button>
+                    </div>
+                    <div id="header-auth">
+                        <button class="btn btn-outline" id="login-btn">Login</button>
+                        <button class="btn btn-primary" id="signup-btn">Sign Up</button>
+                    </div>
+                </div>
+                <div class="mobile-menu" id="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+        <div class="close-mobile-nav" id="close-mobile-nav">
+            <i class="fas fa-times"></i>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+        </ul>
+        <div class="mobile-auth-buttons">
+            <button class="btn btn-outline" id="mobile-login-btn">Login</button>
+            <button class="btn btn-primary" id="mobile-signup-btn">Sign Up</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Grow Your Earnings <span>Limitlessly</span></h1>
+                    <p>Join Infinity Grow Earn today and unlock unlimited earning potential through our innovative platform. Start your journey to financial freedom now.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" id="hero-signup-btn">Get Started</button>
+                        <a href="#features" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Infinity Grow Earn Dashboard">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Security Section -->
+    <section class="features" id="trust">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trust & Security</h2>
+                <p>We prioritize your safety and transparency at every step</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Secure Data</h3>
+                    <p>All sensitive information is stored locally for this demo and never sent to a server.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-contract"></i></div>
+                    <h3>Transparent Logs</h3>
+                    <p>View earnings and withdrawal history anytime for full transparency.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>Account Control</h3>
+                    <p>Instant logout, session clearing, and full control over your data in your browser.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+	<!-- Dashboard Section -->
+	<section class="features" id="dashboard">
+		<div class="container">
+			<div class="section-title">
+				<h2>Dashboard</h2>
+				<p>Welcome, <span id="dash-username">User</span></p>
+			</div>
+
+			<div class="features-grid">
+				<div class="feature-card">
+					<h3>Your Referral Link</h3>
+					<div class="form-group" style="margin-top:10px;">
+						<input type="text" id="refLink" readonly>
+					</div>
+				</div>
+				<div class="feature-card">
+					<h3>Team Members</h3>
+					<p id="team-count">0</p>
+				</div>
+				<div class="feature-card">
+					<h3>Total Earnings</h3>
+					<p id="total-earnings">₹0</p>
+				</div>
+				<div class="feature-card">
+					<h3>Wallet Balance</h3>
+					<p id="wallet-balance">₹0</p>
+				</div>
+			</div>
+
+			<div class="section-title" style="margin-top:50px;">
+				<h2>Your Team</h2>
+				<p>Visual hierarchy of your network</p>
+			</div>
+			<div class="team-controls">
+				<input type="text" id="team-root-id" placeholder="Enter User ID (e.g., U1001)" />
+				<button class="btn btn-outline" id="team-view-btn">View</button>
+				<button class="btn btn-primary" id="team-reset-btn">My Team</button>
+			</div>
+			<div class="level-summary" id="team-level-summary"></div>
+			<div id="team-tree" class="tree"></div>
+
+			<div class="section-title" style="margin-top:50px;">
+				<h2>Earnings History</h2>
+				<p>Level-wise income records</p>
+			</div>
+			<div style="overflow:auto;">
+				<table style="width:100%; border-collapse:collapse;">
+					<thead>
+						<tr>
+							<th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">Date</th>
+							<th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">Level</th>
+							<th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">Amount</th>
+						</tr>
+					</thead>
+					<tbody id="earnings-history"></tbody>
+				</table>
+			</div>
+
+			<div class="section-title" style="margin-top:50px;">
+				<h2>Withdraw</h2>
+				<p>Request payout from your wallet</p>
+			</div>
+			<div class="features-grid">
+				<div class="feature-card">
+					<div class="form-group">
+						<label for="withdrawAmt">Amount</label>
+						<input type="number" id="withdrawAmt" min="0" step="1" placeholder="Enter amount">
+					</div>
+                    <button class="btn btn-primary" id="reqWithdraw">Request Withdrawal</button>
+                    <p style="font-size:12px;color:#6b7280;margin-top:8px;">Min ₹100, processed in 24-48h.</p>
+				</div>
+				<div class="feature-card">
+					<h3>Your Requests</h3>
+					<div id="withdraw-requests"><div class="text-sm text-gray-400">No requests</div></div>
+				</div>
+			</div>
+
+			<div style="margin-top:30px; text-align:right;">
+				<button class="btn btn-outline" id="logoutBtn">Logout</button>
+			</div>
+		</div>
+	</section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Powerful Features</h2>
+                <p>Discover how Infinity Grow Earn helps you maximize your earnings with cutting-edge tools</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Smart Growth</h3>
+                    <p>Our AI-powered algorithms identify the best opportunities to grow your earnings automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Secure Platform</h3>
+                    <p>Bank-level security ensures your funds and personal information are always protected.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Access your account and manage your earnings from anywhere with our mobile-optimized platform.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Fast Withdrawals</h3>
+                    <p>Get your earnings quickly with our instant withdrawal system available 24/7.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Advanced Analytics</h3>
+                    <p>Track your performance with detailed reports and insights to optimize your strategy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Global Access</h3>
+                    <p>Join our worldwide community of earners and access opportunities from anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Start earning in just three simple steps</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Account</h3>
+                    <p>Sign up for free in less than 2 minutes. No complicated forms or credit checks required.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Choose Plan</h3>
+                    <p>Select an investment plan that matches your goals and available capital.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Start Earning</h3>
+                    <p>Watch your earnings grow daily. Withdraw profits anytime or reinvest for compound growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Success Stories</h2>
+                <p>Hear from our satisfied members who have transformed their financial lives</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "I was skeptical at first, but Infinity Grow Earn has completely changed my financial situation. I've doubled my initial investment in just 3 months!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SJ</div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Member since 2022</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The platform is so user-friendly, and the support team is amazing. I've been able to generate a steady passive income that supplements my regular job."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MC</div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Member since 2021</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "As a college student, I needed extra income. Infinity Grow Earn helped me earn enough to pay my tuition without taking on more student loans."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JM</div>
+                        <div class="author-info">
+                            <h4>Jessica Martinez</h4>
+                            <p>Member since 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Start Your Earning Journey?</h2>
+            <p>Join thousands of satisfied members who are already growing their earnings with our platform. Sign up today and get a special welcome bonus!</p>
+            <button class="btn" id="cta-signup-btn">Get Started Now</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Infinity Grow Earn</h3>
+                    <p>Your trusted partner for financial growth and earning opportunities.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li>Email: infinitygrowearn@gmail.com</li>
+                        <li>Phone: +91 7222001854</li>
+                        <li>Address: 121 sodala jaipur rajasthan india </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Infinity Grow Earn. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login-modal">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <button type="button" class="btn btn-outline" id="switch-to-signup">Create Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-signup-modal">&times;</span>
+            <h2>Create Your Account</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                    <button type="button" class="btn btn-outline" id="switch-to-login">Already have an account?</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="index.js"></script>
+</body>
+</html>
